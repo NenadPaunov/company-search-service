@@ -38,7 +38,7 @@ Production-ready microservice for unified company verification and search. Desig
 * Maven 3.9+
 
 ### Run Everything (Docker)
-This is the easiest way to start. It spins up the App, Postgres, and Redis (with a pre-configured realm and users).
+This is the easiest way to start. It spins up the App, Postgres, and Redis
 ```bash
 docker-compose up --build
 ```
