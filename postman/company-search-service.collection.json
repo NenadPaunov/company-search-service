@@ -1,0 +1,46 @@
+{
+  "info": {
+    "name": "Company Search Service API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Verification Operations",
+      "item": [
+        {
+          "name": "Process New Verification",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/verifications/backend-service?verificationId={{$guid}}&query=Incode",
+              "host": ["{{baseUrl}}"],
+              "path": ["verifications", "backend-service"],
+              "query": [
+                { "key": "verificationId", "value": "{{$guid}}", "description": "Generates random UUID" },
+                { "key": "query", "value": "IY1F6P49" }
+              ]
+            },
+            "description": "Triggers the search flow. Uses Postman's {{$guid}} to simulate new requests."
+          }
+        },
+        {
+          "name": "Get Verification By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/verifications/:verificationId",
+              "host": ["{{baseUrl}}"],
+              "path": ["verifications", ":verificationId"],
+              "variable": [
+                { "key": "verificationId", "value": "720e8400-e29b-41d4-a716-446655440000" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api", "type": "string" }
+  ]
+}

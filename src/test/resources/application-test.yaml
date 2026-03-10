@@ -1,0 +1,45 @@
+server:
+  servlet:
+    context-path: /api
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      timeout: 1000ms
+
+  cache:
+    type: redis
+
+app:
+  timezone: UTC
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      redis:
+        slidingWindowSize: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 1s
+
+services:
+  free-api:
+    url: "http://localhost:8080/api"
+  premium-api:
+    url: "http://localhost:8080/api"
+
+logging:
+  level:
+    com.incode.companysearchservice: DEBUG
+    org.testcontainers: INFO
+    org.hibernate.SQL: DEBUG

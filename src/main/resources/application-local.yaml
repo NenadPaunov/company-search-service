@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:6545/company_search_service_db
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,httpexchanges
+  endpoint:
+    health:
+      show-details: always
+
+services:
+  free-api:
+    url: "http://localhost:8080/api"
+  premium-api:
+    url: "http://localhost:8080/api"
+
+logging:
+  level:
+    root: INFO
+    com.incode.companysearchservice: DEBUG
+  pattern:
+    console: "%clr(%d{HH:mm:ss.SSS}){faint} %clr(%5p) %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
